@@ -15,7 +15,7 @@ class _CategoryPageState extends State<CategoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.amber,
+      backgroundColor: Colors.teal.shade200,
       appBar: AppBar(
         backgroundColor: AppColors.primaryColor,
         title: Text("Category Page",style: AppFont.boldFont(color: AppColors.whiteColor,fontSize: 20),),
@@ -39,7 +39,8 @@ class _CategoryPageState extends State<CategoryPage> {
   Widget categoryItem({required Color color,required String name}) {
     return InkWell(
       onTap: (){
-        print(name);
+        Navigator.pushNamed(context, "/subCategoryPage",arguments: name);
+        
       },
       child: Container(
                 margin: EdgeInsets.only(bottom: 25),
